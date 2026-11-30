@@ -14,6 +14,7 @@
 import datetime as dt
 import html
 import re
+import time
 import sys
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -33,7 +34,15 @@ KANALY = {
 
 def posty(kanal):
     req = urllib.request.Request(f"https://t.me/s/{kanal}", headers={"User-Agent": "Mozilla/5.0"})
-    stranica = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+    # 30.11.2026: Telegram раз ответил таймаутом SSL, утренняя карточка не вышла. Пробуем 4 раза с паузой.
+    for popytka in range(4):
+        try:
+            stranica = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+            break
+        except OSError:
+            if popytka == 3:
+                raise
+            time.sleep(15)
     for blok in stranica.split('<div class="tgme_widget_message_wrap')[1:]:
         nomer = re.search(r'data-post="([^"]+)"', blok)
         chas = re.search(r'<time datetime="([^"]+)"', blok)

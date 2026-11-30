@@ -145,7 +145,7 @@ def main():
     imya = f"{data}_0730_svitlo.md"
     proba = "--proba" in sys.argv  # нарисовать сейчас, в очередь не класть
     if not proba:
-        if not (teper.hour == 7 and 10 <= teper.minute < 30):
+        if not (teper.hour == 7 and 10 <= teper.minute < 50):  # 30.11: до 07:50, чтобы был второй-третий шанс после сбоя сети
             return
         if (OCHERED / imya).exists() or (GOTOVO / imya).exists():
             return  # пост на сегодня уже есть (сделал Claude на компьютере или прошлый круг)
