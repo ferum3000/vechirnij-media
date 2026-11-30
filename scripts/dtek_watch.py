@@ -232,9 +232,9 @@ def main():
     out, den = kartka(data, sost, vykl, state["vykl"], f"{chas} {dt.date.fromisoformat(data):%d.%m.%Y}")
     bulo = ", ".join(state["vykl"]) if state["vykl"] else "відключень не було"
     tekst = (f"⚠️ Графік змінено. Оновлений графік ДТЕК опублікували о {chas}.\n"
-             f"💡 Світло сьогодні, {den[0].lower() + den[1:]}, черга 2.2: {opys(vykl)}.\n"
+             f"💡 Світло сьогодні, {den[0].lower() + den[1:]}, Авраменка, 14: {opys(vykl)}.\n"
              f"Було: {bulo}.\n\n"
-             "Графік може змінитися ще — стежимо й напишемо. Свою чергу перевірте на сайті ДТЕК або в боті ДТЕК у Viber.\n"
+             "Графік може змінитися ще — стежимо й напишемо. Черг більше немає, у кожного будинку свій графік — свою адресу перевірте на сайті ДТЕК або в боті ДТЕК у Viber.\n"
              "Джерело: Контакт-центр керуючих компаній (Telegram).")
     fajl = OCHERED / f"{teper:%Y-%m-%d_%H%M}_zmina-grafika.md"
     fajl.write_text(f"---\nvremya: {teper:%Y-%m-%d %H:%M}\nstatus: odobreno\nkartinka: {out.as_posix()}\n---\n{tekst}\n",
