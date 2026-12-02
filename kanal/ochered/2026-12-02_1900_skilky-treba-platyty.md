@@ -1,7 +1,7 @@
 ---
 vremya: 2026-12-02 19:00
 tip: liniya
-status: odobreno
+status: vidkladeno
 kartinka: kartinky/iskra-2026-12-02-dakh-v2.png
 ---
 🏠 Майже 400 тисяч на дах — за одне літо. Без ЖЕКу.
