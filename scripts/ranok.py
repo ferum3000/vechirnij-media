@@ -164,7 +164,7 @@ def main():
         print(tekst)
         return
     status = "odobreno" if avto else "chernovyk"
-    (OCHERED / imya).write_text(f"---\nvremya: {data} 07:30\nstatus: {status}\nkartinka: kartinky/{out.name}\n---\n{tekst}\n",
+    (OCHERED / imya).write_text(f"---\nvremya: {data} 06:30\nstatus: {status}\nkartinka: kartinky/{out.name}\n---\n{tekst}\n",
                                 encoding="utf-8")
     if avto:
         dw.STATE.write_text(json.dumps({"data": d_grafika, "vykl": vykl, "onovleno": onovleno},
