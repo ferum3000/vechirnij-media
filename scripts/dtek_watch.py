@@ -223,6 +223,12 @@ def main():
         return  # утренний пост за сегодня ещё не вышел — сообщать изменения не о чем
     if state.get("vykl") == vykl:
         return
+    # 18.12.2026: новый пост (10:15) пропал со страницы Telegram, сторож взял ночной (00:14) и объявил старый график новым.
+    # График из поста старше уже объявленного — не изменение, ждём следующей проверки.
+    fmt = "%d.%m.%Y %H:%M"
+    if state.get("onovleno") and dt.datetime.strptime(onovleno, fmt) < dt.datetime.strptime(state["onovleno"], fmt):
+        log(f"пост от {onovleno} старше уже объявленного ({state['onovleno']}) — не публикую")
+        return
     teper = dt.datetime.now()
     if not 7 <= teper.hour < 22:
         log(f"график изменился ({opys(vykl)}), но сейчас ночь — не публикую, проверю утром")
